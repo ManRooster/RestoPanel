@@ -1,0 +1,25 @@
+RESTOPANEL 1.0 — HIZLI BAŞLANGIÇ
+
+1. ZIP dosyasının tamamını bir klasöre çıkarın.
+2. Administration_System.exe dosyasını çalıştırın.
+3. İlk açılışta kendi müdür hesabınızı oluşturun (şifre en az 10 karakter).
+4. Müdür > Menü yönetimi ekranından ürün ve stokları girin.
+5. Personel hesaplarını oluşturup normal iş akışına başlayın.
+
+DEMO
+Demo.bat dosyası örnek verilerle ayrı bir çalışma alanı açar.
+Hesaplar: manager / waiter / cashier / developer
+Demo şifresi: RestoDemo2026!
+Demo verileri gerçek çalışma alanına karışmaz.
+
+VERİLER
+Normal: %LOCALAPPDATA%\RestoPanel\data\restopanel.db
+Demo:   %LOCALAPPDATA%\RestoPanel\demo\restopanel-demo.db
+Müdür > Sistem > Veri araçları ekranından yedek alınabilir.
+Profil adına tıklayarak şifre değiştirebilir veya oturumu kapatabilirsiniz.
+F5 ekranı yeniler; işlemler otomatik kaydedilir.
+
+Kart tahsilatları, harici POS cihazı onayından sonra manuel kaydedilir.
+Adisyon belgeleri bilgilendirme amaçlıdır; mali fiş/fatura değildir.
+
+Windows x64 içindir. .NET runtime pakete dahildir; SQL Server gerekmez.

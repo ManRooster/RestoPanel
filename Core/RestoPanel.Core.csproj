@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Models/**/*.cs" Link="Models/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Enums/**/*.cs" Link="Enums/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../Interfaces/**/*.cs" Link="Interfaces/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

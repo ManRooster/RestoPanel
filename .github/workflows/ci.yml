@@ -1,0 +1,48 @@
+name: Build, test and package
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and verify
+        shell: pwsh
+        run: ./scripts/verify.ps1
+      - name: Publish self-contained Windows package
+        shell: pwsh
+        run: ./scripts/publish.ps1
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v7
+        with:
+          name: RestoPanel-win-x64
+          path: |
+            artifacts/RestoPanel-win-x64.zip
+            artifacts/RestoPanel-win-x64.sha256
+          if-no-files-found: error
+      - name: Upload UI screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-smoke-screenshots
+          path: artifacts/ui-*/*.png
+          if-no-files-found: ignore

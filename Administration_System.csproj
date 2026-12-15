@@ -6,6 +6,17 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <Product>RestoPanel</Product>
+    <Description>Offline restaurant operations workspace for Windows.</Description>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Core\**;Infrastructure\**;tests\**;tools\**;Models\**;Enums\**;Interfaces\**" />
+    <EmbeddedResource Remove="Core\**;Infrastructure\**;tests\**;tools\**" />
+    <ProjectReference Include="Core\RestoPanel.Core.csproj" />
+    <ProjectReference Include="Infrastructure\RestoPanel.Infrastructure.csproj" />
+  </ItemGroup>
 
 </Project>

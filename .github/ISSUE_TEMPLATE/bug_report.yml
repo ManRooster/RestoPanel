@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible application problem.
+body:
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+      description: Include the screen, role and steps. Use demo data where possible.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Windows version and display scaling
+      placeholder: Windows 11, 150% DPI
+  - type: textarea
+    attributes:
+      label: Sanitized screenshot or error
+      description: Remove customer names, telephone numbers, passwords and database files before sharing.
