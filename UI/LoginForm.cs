@@ -9,12 +9,22 @@ internal sealed class LoginForm : Form
     {
         bool setup = service.NeedsSetup;
         Text = "RestoPanel · " + (setup ? "İlk kurulum" : "Oturum aç");
+        Icon = BrandAssets.WindowIcon;
         ClientSize = new Size(960, 660); MinimumSize = new Size(960, 700); StartPosition = FormStartPosition.CenterScreen;
         BackColor = Theme.Background; ForeColor = Theme.Text; Font = new Font("Segoe UI", 10); AutoScaleMode = AutoScaleMode.None;
         TableLayoutPanel layout = new() { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Padding = new Padding(24) };
         layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 44)); layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 56));
         SurfacePanel intro = new() { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 32, 0) };
-        intro.Controls.Add(new Label { Text = "RestoPanel", Font = new Font("Segoe UI", 28, FontStyle.Bold), ForeColor = Theme.Text, BackColor = Color.Transparent, Location = new Point(28, 38), AutoSize = true });
+        intro.Controls.Add(new PictureBox
+        {
+            AccessibleName = "RestoPanel logosu",
+            BackColor = Color.Transparent,
+            Image = BrandAssets.Emblem,
+            Location = new Point(26, 30),
+            Size = new Size(68, 68),
+            SizeMode = PictureBoxSizeMode.Zoom
+        });
+        intro.Controls.Add(new Label { Text = "RestoPanel", Font = new Font("Segoe UI", 25, FontStyle.Bold), ForeColor = Theme.Text, BackColor = Color.Transparent, Location = new Point(101, 41), AutoSize = true });
         intro.Controls.Add(new Label { Text = "Servis düzenli.\nKasa kontrol altında.", Font = new Font("Segoe UI", 18, FontStyle.Bold), ForeColor = Theme.Text, BackColor = Color.Transparent, Location = new Point(30, 128), Size = new Size(300, 142) });
         intro.Controls.Add(new Label { Text = "Masalar ve siparişler\n\nAdisyon ve parçalı tahsilat\n\nÜrün stoğu ve rezervasyonlar\n\nYerel veritabanı · İnternetsiz kullanım", ForeColor = Theme.Muted, BackColor = Color.Transparent, Location = new Point(32, 300), Size = new Size(290, 220) });
         intro.Controls.Add(new Label { Text = demo ? "DEMO · Üretim verilerinden ayrı" : "WINDOWS MASAÜSTÜ UYGULAMASI", ForeColor = Theme.Cyan, BackColor = Color.Transparent, Location = new Point(32, 548), Size = new Size(300, 32) });

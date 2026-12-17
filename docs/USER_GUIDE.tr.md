@@ -2,9 +2,11 @@
 
 ## İlk kurulum
 
-Windows paketini bir klasöre çıkartın ve `Administration_System.exe` dosyasını çalıştırın. İlk açılışta kendi adınız, kullanıcı adınız ve en az 10 karakterlik şifrenizle müdür hesabı oluşturun. Normal çalışma alanında hazır şifre, örnek ürün veya sahte satış bulunmaz. Başlangıç için 12 masa oluşturulur; masa numaraları, kapasite ve bölümler düzenlenebilir.
+Windows paketini bir klasöre çıkartın ve `RestoPanel.exe` dosyasını çalıştırın. İlk açılışta kendi adınız, kullanıcı adınız ve en az 10 karakterlik şifrenizle müdür hesabı oluşturun. Başlangıç için 12 masa oluşturulur. Masa numaraları, kapasite ve bölümler düzenlenebilir.
 
-Denemek için `Demo.bat` dosyasını çalıştırın. Demo hesapları `manager`, `waiter`, `cashier`, `developer`; şifre `RestoDemo2026!` şeklindedir. Demo verileri normal çalışma alanından ayrı saklanır.
+Denemek için `Demo.bat` dosyasını çalıştırıp **1**'i seçin. Demo veritabanı ilk açılışta örnek ürünler, personel, masalar, siparişler, rezervasyon ve tahsilat kayıtlarıyla oluşturulur. Demo hesapları `manager`, `waiter`, `cashier`, `developer`. Ortak demo şifresi `RestoDemo2026!`.
+
+Yeni bir sunum öncesinde demo penceresini kapatın. Aynı menüde **2**'yi seçip `SIL` yazarak demo veritabanını silin. Demo ekranında yaptığınız değişiklikler de silinir. **1**'i tekrar seçtiğinizde örnek veriler baştan oluşturulur. Silme işlemi yalnızca demo veritabanını ve ona bağlı SQLite dosyalarını hedefler.
 
 ## İlk gün yapılacaklar
 
@@ -62,7 +64,7 @@ Geri yüklemek için:
 
 1. RestoPanel'i kapatın ve mevcut veritabanını önce uygulamadan yedeklediğinizden emin olun.
 2. Dosyaları silmeden, boş bir geri yükleme klasörü oluşturun. Yedek dosyayı bu klasöre `restopanel.db` adıyla kopyalayın.
-3. Uygulamayı `Administration_System.exe --data-dir "C:\RestoPanel-Restore"` şeklinde, seçtiğiniz klasörü belirterek açın. Bu klasörde başka `restopanel.db` olmamalıdır.
+3. Uygulamayı `RestoPanel.exe --data-dir "C:\RestoPanel-Restore"` şeklinde, seçtiğiniz klasörü belirterek açın. Bu klasörde başka `restopanel.db` olmamalıdır.
 4. Verileri ve sistem denetimini kontrol edin. Geri yüklenen çalışma alanını kullanmak için aynı `--data-dir` parametresiyle açmaya devam edin.
 
 Normal veritabanı `%LOCALAPPDATA%\RestoPanel\data\restopanel.db`, demo veritabanı `%LOCALAPPDATA%\RestoPanel\demo\restopanel-demo.db` konumundadır. Hata günlükleri ilgili klasörün `logs` alt klasöründe tutulur. Yedekler kullanıcı bilgileri içerir; kişisel yedek klasörünüzde saklayın.

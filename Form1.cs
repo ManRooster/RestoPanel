@@ -27,6 +27,8 @@ public partial class Form1 : Form
     public Form1()
     {
         InitializeComponent();
+        Icon = BrandAssets.WindowIcon;
+        logo.Image = BrandAssets.Emblem;
         DoubleBuffered = true;
         foreach (Label label in Descendants(this).OfType<Label>()) label.UseMnemonic = false;
     }
@@ -103,7 +105,7 @@ public partial class Form1 : Form
         metricstok1note.Text = "Stoktan düşülen ürünler";
         metricstok2title.Text = "BUGÜNKÜ İSRAF ADEDİ";
         metricstok2note.Text = "Kaydedilen israf hareketleri";
-        metricsistem0value.Text = "v1.0.0";
+        metricsistem0value.Text = $"v{typeof(Form1).Assembly.GetName().Version?.ToString(3)}";
         metricsistem0note.Text = ".NET 10 · Windows Forms";
         metricsistem1value.Text = "SQLite";
         metricsistem1note.Text = "Yerel, kalıcı veri kaydı";
@@ -120,7 +122,8 @@ public partial class Form1 : Form
         AttachContextMenu(gridmutfak, ("Durumu ilerlet", () => service.AdvanceOrder(SelectedId(gridmutfak))), ("Bekleyen siparişi iptal et", () => CancelSelectedOrder(gridmutfak)));
         foreach (DataGridView grid in new[] { billGridmasalar, billGridadisyon })
             AttachContextMenu(grid, ("Bekleyen ürünü iptal et", () => CancelSelectedOrder(grid)), ("Adisyonu kaydet", SaveReceipt), ("Masayı taşı", TransferSelectedTable),
-                ("Boş adisyonu kapat", () => { Bill bill = SelectedBill ?? throw new BusinessException("Açık adisyon yok."); if (Confirm("Boş adisyon kapatılsın mı?")) service.CloseEmptyBill(bill.Id); }));
+                ("Boş adisyonu kapat", () => { Bill bill = SelectedBill ?? throw new BusinessException("Açık adisyon yok."); if (Confirm("Boş adisyon kapatılsın mı?")) service.CloseEmptyBill(bill.Id); }
+            ));
         AttachContextMenu(gridrezervasyon, ("Misafir geldi", () => service.SetReservationStatus(SelectedId(gridrezervasyon), true)), ("Rezervasyonu iptal et", () => { if (Confirm("Seçili rezervasyon iptal edilsin mi?")) service.SetReservationStatus(SelectedId(gridrezervasyon), false); }));
         gridstok.CellDoubleClick += (_, e) => { if (e.RowIndex >= 0) Run(() => EditStock((int)gridstok.Rows[e.RowIndex].Tag!)); };
         AttachContextMenu(gridstok, ("Stok girişi / israf", () => EditStock(SelectedId(gridstok))));
@@ -361,4 +364,5 @@ public partial class Form1 : Form
         foreach (var entry in entries) menu.Items.Add(entry.Text, null, (_, _) => Run(entry.Action));
         control.ContextMenuStrip = menu;
     }
+
 }

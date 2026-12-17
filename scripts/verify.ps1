@@ -2,9 +2,9 @@ $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path $PSScriptRoot -Parent
 Push-Location $taskRoot
 try {
-    dotnet restore Administration_System.slnx
+    dotnet restore RestoPanel.slnx
     if ($LASTEXITCODE -ne 0) { throw 'Restore failed.' }
-    dotnet build Administration_System.slnx --configuration Release --no-restore --nologo
+    dotnet build RestoPanel.slnx --configuration Release --no-restore --nologo
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
     dotnet test --project tests/RestoPanel.Tests/RestoPanel.Tests.csproj --configuration Release --no-build --no-restore
     if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }

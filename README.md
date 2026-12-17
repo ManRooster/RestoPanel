@@ -24,8 +24,8 @@ RestoPanel connects the daily workflow of a small restaurant: choose a table, ad
 Requirements: Windows, [.NET 10 SDK or later](https://dotnet.microsoft.com/download/dotnet/10.0), and Internet access for the initial NuGet restore. The app itself works offline.
 
 ```powershell
-dotnet restore Administration_System.slnx
-dotnet run --project Administration_System.csproj -- --demo
+dotnet restore RestoPanel.slnx
+dotnet run --project RestoPanel.csproj -- --demo
 ```
 
 Demo accounts: `manager`, `waiter`, `cashier`, `developer`. Shared **demo-only** password: `RestoDemo2026!`.
@@ -33,7 +33,7 @@ Demo accounts: `manager`, `waiter`, `cashier`, `developer`. Shared **demo-only**
 Demo mode seeds a separate database. It never uses the normal workspace's database. For normal use, omit `--demo`; the first launch asks you to create your own manager account and starts with no sales or products.
 
 ```powershell
-dotnet run --project Administration_System.csproj
+dotnet run --project RestoPanel.csproj
 ```
 
 ### Windows portable package
@@ -42,7 +42,7 @@ dotnet run --project Administration_System.csproj
 ./scripts/publish.ps1
 ```
 
-Extract `artifacts/RestoPanel-win-x64.zip` and run `Administration_System.exe`. The package includes the .NET runtime; no SQL Server or separate .NET installation is required. `Demo.bat` starts the isolated demo workspace. `QUICK_START.txt` explains setup and data locations.
+Download `RestoPanel.zip` from the [latest GitHub release](https://github.com/ManRooster/RestoPanel/releases/latest) or use the ZIP from the local `artifacts` directory. Extract the ZIP and run `RestoPanel.exe`. The package includes the .NET runtime. Open `Demo.bat` and choose **1** to load the sample data and open the demo. To start with fresh sample data, close the demo window, choose **2**, and confirm by typing `SIL`. The menu clears the demo database and its SQLite sidecar files. `QUICK_START.txt` explains setup and data locations.
 
 ## A two-minute walkthrough
 
@@ -71,7 +71,7 @@ flowchart LR
 
 | Project / folder | Responsibility |
 |---|---|
-| `Administration_System.csproj`, `UI/` | Desktop composition, views, input dialogs and navigation |
+| `RestoPanel.csproj`, `UI/` | Desktop composition, views, input dialogs and navigation |
 | `Core/`, `Models/`, `Enums/`, `Interfaces/` | Use cases, authorization, domain models and storage/payment contracts |
 | `Infrastructure/` | Normalized SQLite schema, parameterized SQL, transactions, backups and isolated demo seeding |
 | `tests/RestoPanel.Tests/` | Domain and real SQLite integration tests |

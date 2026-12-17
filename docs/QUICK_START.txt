@@ -1,16 +1,20 @@
-RESTOPANEL 1.0 — HIZLI BAŞLANGIÇ
+RESTOPANEL 1.1 — HIZLI BAŞLANGIÇ
 
 1. ZIP dosyasının tamamını bir klasöre çıkarın.
-2. Administration_System.exe dosyasını çalıştırın.
+2. RestoPanel.exe dosyasını çalıştırın.
 3. İlk açılışta kendi müdür hesabınızı oluşturun (şifre en az 10 karakter).
 4. Müdür > Menü yönetimi ekranından ürün ve stokları girin.
 5. Personel hesaplarını oluşturup normal iş akışına başlayın.
 
 DEMO
-Demo.bat dosyası örnek verilerle ayrı bir çalışma alanı açar.
+Demo.bat dosyasını açıp 1'i seçin. Örnek menü, personel, masalar,
+sipariş, rezervasyon ve tahsilat kayıtlarıyla demo ekranı açılır.
 Hesaplar: manager / waiter / cashier / developer
 Demo şifresi: RestoDemo2026!
-Demo verileri gerçek çalışma alanına karışmaz.
+Demo verilerini silip baştan başlamak için demo penceresini kapatın.
+Demo.bat menüsünde 2'yi seçip SIL yazın. Bu işlem demo kayıtlarını
+ve demo ekranında yaptığınız değişiklikleri siler. Tekrar 1'i seçerek
+örnek verileri yeniden yükleyebilirsiniz.
 
 VERİLER
 Normal: %LOCALAPPDATA%\RestoPanel\data\restopanel.db

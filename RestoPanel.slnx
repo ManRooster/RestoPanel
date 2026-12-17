@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Administration_System.csproj" />
+  <Project Path="RestoPanel.csproj" />
   <Project Path="Core/RestoPanel.Core.csproj" />
   <Project Path="Infrastructure/RestoPanel.Infrastructure.csproj" />
   <Project Path="tests/RestoPanel.Tests/RestoPanel.Tests.csproj" />

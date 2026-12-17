@@ -14,6 +14,7 @@ internal sealed class EditorDialog : Form
     public EditorDialog(string title, string description)
     {
         Text = title; StartPosition = FormStartPosition.CenterParent; FormBorderStyle = FormBorderStyle.FixedDialog;
+        Icon = BrandAssets.WindowIcon;
         MaximizeBox = MinimizeBox = false; ShowInTaskbar = false; BackColor = Theme.Background; ForeColor = Theme.Text;
         Font = new Font("Segoe UI", 10); ClientSize = new Size(570, 450); AutoScaleMode = AutoScaleMode.None;
         Label heading = new() { Text = title, Font = new Font("Segoe UI", 18, FontStyle.Bold), Dock = DockStyle.Top, Height = 64, Padding = new Padding(24, 16, 0, 0) };

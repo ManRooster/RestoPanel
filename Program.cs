@@ -20,7 +20,7 @@ namespace RestoPanel
                 for (int i = 0; i < args.Length; i++)
                 {
                     if (args[i] == "--data-dir" && i + 1 < args.Length) root = Path.GetFullPath(args[++i]);
-                    else if (args[i] != "--demo") throw new ArgumentException("Kullanım: Administration_System.exe [--demo] [--data-dir klasör]");
+                    else if (args[i] != "--demo") throw new ArgumentException("Kullanım: RestoPanel.exe [--demo] [--data-dir klasör]");
                 }
                 Directory.CreateDirectory(root);
                 AppDiagnostics.DirectoryPath = Path.Combine(root, "logs");

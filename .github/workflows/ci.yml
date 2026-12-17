@@ -36,8 +36,8 @@ jobs:
         with:
           name: RestoPanel-win-x64
           path: |
-            artifacts/RestoPanel-win-x64.zip
-            artifacts/RestoPanel-win-x64.sha256
+            artifacts/RestoPanel.zip
+            artifacts/RestoPanel.sha256
           if-no-files-found: error
       - name: Upload UI screenshots
         if: always()

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — RestoPanel branding and Windows release
+
+- Added the new RestoPanel emblem to the Windows executable, sign-in screen and main navigation.
+- Published the Windows x64 application as `RestoPanel.exe` in a self-contained `RestoPanel.zip` package.
+- Added the demo menu to load or clear sample data from a separate workspace.
+- Standardized the project, solution and repository names as RestoPanel.
+
 ## 1.0.0 — Persistent desktop release
 
 - Replaced display-only sample actions with saved table, order, kitchen, reservation, inventory and payment workflows.
